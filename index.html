@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE LAST MESSAGE</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#08080d;color:white;
+font-family:Tahoma,sans-serif;
+min-height:100vh;display:flex;
+align-items:center;justify-content:center;
+}
+.app{
+width:95%;max-width:480px;min-height:90vh;
+background:#111119;border:1px solid #39202b;
+border-radius:18px;padding:20px;
+box-shadow:0 0 50px #7d102a33;
+}
+h1{text-align:center;color:#e53b55}
+.sub{text-align:center;color:#888;font-size:12px}
+input{
+width:100%;padding:14px;margin:15px 0;
+background:#08080d;border:1px solid #542331;
+border-radius:10px;color:white;font-size:16px;
+}
+button{
+width:100%;padding:14px;margin:6px 0;
+border:1px solid #713044;border-radius:10px;
+background:#35121f;color:white;
+font-size:14px;cursor:pointer;
+}
+button:hover{background:#681b32}
+#chat{display:none}
+.message{
+padding:13px;margin:12px 0;
+background:#20202b;border-radius:12px;
+line-height:2;font-size:14px;
+}
+.me{background:#4b1729;text-align:left}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>◉ THE LAST MESSAGE</h1>
+<p class="sub">یک پیام ناشناس... یک راز تاریک...</p>
+
+<div id="start">
+<p>اسمت رو وارد کن.</p>
+<input id="name" placeholder="اسم تو...">
+<button onclick="begin()">شروع بازی</button>
+</div>
+
+<div id="chat">
+<div style="color:#e84b62;text-align:center">
+● شماره ناشناس آنلاین است
+</div>
+<div id="messages"></div>
+<div id="choices"></div>
+</div>
+</div>
+
+<script>
+let player="";
+let stage=0;
+
+function begin(){
+player=document.getElementById("name").value.trim();
+if(!player)return alert("اسمت رو وارد کن!");
+document.getElementById("start").style.display="none";
+document.getElementById("chat").style.display="block";
+add("اتصال برقرار شد...");
+setTimeout(next,1000);
+}
+
+function add(text,me=false){
+let box=document.createElement("div");
+box.className="message"+(me?" me":"");
+box.textContent=text;
+document.getElementById("messages").appendChild(box);
+window.scrollTo(0,document.body.scrollHeight);
+}
+
+function options(arr){
+let box=document.getElementById("choices");
+box.innerHTML="";
+arr.forEach(item=>{
+let b=document.createElement("button");
+b.textContent=item[0];
+b.onclick=item[1];
+box.appendChild(b);
+});
+}
+
+function answer(text){
+add(text,true);
+document.getElementById("choices").innerHTML="";
+setTimeout(next,1200);
+}
+
+function next(){
+stage++;
+switch(stage){
+case 1:
+add("سلام "+player+"...");
+options([
+["تو کی هستی؟",()=>answer("تو کی هستی؟")],
+["اشتباه گرفتی!",()=>answer("اشتباه گرفتی!")]
+]);
+break;
+case 2:
+add("فکر کردی من نمی‌شناسمت؟");
+options([
+["از کجا منو می‌شناسی؟",()=>answer("از کجا منو می‌شناسی؟")],
+["دیگه پیام نده.",()=>answer("دیگه پیام نده.")]
+]);
+break;
+case 3:
+add("الان تنها هستی؟");
+options([
+["آره، تنهام.",()=>answer("آره، تنهام.")],
+["چرا می‌پرسی؟",()=>answer("چرا می‌پرسی؟")]
+]);
+break;
+case 4:
+add("پس اون صدایی که پشت سرت شنیدی چی بود؟");
+options([
+["چه صدایی؟",()=>answer("چه صدایی؟")],
+["داری منو می‌ترسونی؟",()=>answer("داری منو می‌ترسونی؟")]
+]);
+break;
+case 5:
+add("فقط قبل از اینکه بری، یه چیزی رو بدون.");
+options([
+["چی رو؟",()=>answer("چی رو؟")],
+["می‌خوام بازی رو ببندم.",()=>answer("می‌خوام بازی رو ببندم.")]
+]);
+break;
+case 6:
+add(player+"...");
+add("این مکالمه از اول فقط بین ما دوتا نبود.");
+options([
+["منظورت چیه؟",()=>answer("منظورت چیه؟")],
+["پایان بازی",()=>ending()]
+]);
+break;
+default:
+ending();
+}
+}
+
+function ending(){
+document.getElementById("messages").innerHTML="";
+add("اتصال قطع شد...");
+add("آخرین پیام:");
+add("« "+player+"، ممنون که تا آخر موندی... »");
+options([
+["شروع دوباره",()=>location.reload()]
+]);
+}
+</script>
+</body>
+</html>
